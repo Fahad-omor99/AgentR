@@ -1,4 +1,4 @@
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -19,10 +19,18 @@ app.add_middleware(
 
 
 @app.get("/health")
-def health(db: Session = Depends(get_db)) -> dict[str, str]:
+def health() -> dict[str, str]:
+    """Liveness: the process is running. Does not touch the database."""
+    return {"status": "ok"}
+
+
+@app.get("/ready")
+def ready(response: Response, db: Session = Depends(get_db)) -> dict[str, str]:
+    """Readiness: the API can serve requests, which requires the database."""
     try:
-        db.execute(text("select 1"))
+        db.execute(text("SELECT 1"))
         database = "ok"
     except SQLAlchemyError:
         database = "unavailable"
-    return {"status": "ok", "database": database, "environment": settings.app_env}
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    return {"database": database, "environment": settings.app_env}
