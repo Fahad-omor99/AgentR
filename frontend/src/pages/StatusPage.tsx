@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { API_URL, getHealth, type Health } from '../api/client'
+import { API_URL, getStatus, type Status } from '../api/client'
 
-type State = { kind: 'loading' } | { kind: 'error' } | { kind: 'ready'; health: Health }
+type State = { kind: 'loading' } | { kind: 'error' } | { kind: 'ready'; status: Status }
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -24,8 +24,8 @@ export function StatusPage() {
   const [state, setState] = useState<State>({ kind: 'loading' })
 
   const load = useCallback(() => {
-    getHealth()
-      .then((health) => setState({ kind: 'ready', health }))
+    getStatus()
+      .then((status) => setState({ kind: 'ready', status }))
       .catch(() => setState({ kind: 'error' }))
   }, [])
 
@@ -62,12 +62,12 @@ export function StatusPage() {
               <Badge ok>{t('status.ok')}</Badge>
             </Row>
             <Row label={t('status.database')}>
-              <Badge ok={state.health.database === 'ok'}>
-                {t(state.health.database === 'ok' ? 'status.ok' : 'status.unavailable')}
+              <Badge ok={state.status.database === 'ok'}>
+                {t(state.status.database === 'ok' ? 'status.ok' : 'status.unavailable')}
               </Badge>
             </Row>
             <Row label={t('status.environment')}>
-              <span className="text-sm font-medium">{state.health.environment}</span>
+              <span className="text-sm font-medium">{state.status.environment}</span>
             </Row>
           </dl>
         )}
