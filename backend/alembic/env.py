@@ -2,7 +2,7 @@ from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import create_engine
-
+import app.models  # noqa: F401
 from app.core.config import settings
 from app.core.database import Base
 
@@ -25,7 +25,10 @@ def run_migrations_offline() -> None:
 
 def run_migrations_online() -> None:
     with create_engine(settings.database_url).connect() as connection:
-        context.configure(connection=connection, target_metadata=target_metadata)
+        context.configure(
+            connection=connection,
+            target_metadata=target_metadata,
+        )
         with context.begin_transaction():
             context.run_migrations()
 
