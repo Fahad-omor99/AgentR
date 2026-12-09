@@ -1,0 +1,16 @@
+{
+  "app": { "tagline": "Restaurant operations platform" },
+  "language": { "label": "Language", "en": "English", "de": "Deutsch" },
+  "status": {
+    "title": "System status",
+    "description": "Checks that the frontend can reach the backend and the database.",
+    "loading": "Checking backend…",
+    "api": "Backend API",
+    "database": "Database",
+    "environment": "Environment",
+    "ok": "Connected",
+    "unavailable": "Unavailable",
+    "error": "The backend could not be reached. Is it running at {{url}}?",
+    "retry": "Check again"
+  }
+}

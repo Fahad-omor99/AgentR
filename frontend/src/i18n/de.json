@@ -1,0 +1,16 @@
+{
+  "app": { "tagline": "Plattform für den Restaurantbetrieb" },
+  "language": { "label": "Sprache", "en": "English", "de": "Deutsch" },
+  "status": {
+    "title": "Systemstatus",
+    "description": "Prüft, ob das Frontend das Backend und die Datenbank erreicht.",
+    "loading": "Backend wird geprüft…",
+    "api": "Backend-API",
+    "database": "Datenbank",
+    "environment": "Umgebung",
+    "ok": "Verbunden",
+    "unavailable": "Nicht verfügbar",
+    "error": "Das Backend ist nicht erreichbar. Läuft es unter {{url}}?",
+    "retry": "Erneut prüfen"
+  }
+}
