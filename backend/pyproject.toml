@@ -9,6 +9,8 @@ dependencies = [
     "alembic>=1.13",
     "psycopg[binary]>=3.2",
     "pydantic-settings>=2.4",
+    "argon2-cffi>=23.1",
+    "pyjwt>=2.8",
 ]
 
 [project.optional-dependencies]

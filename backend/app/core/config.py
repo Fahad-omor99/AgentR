@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
@@ -11,13 +12,27 @@ class Settings(BaseSettings):
 
     app_env: str = "local"
     cors_origins: str = "http://localhost:5173"
-    secret_key: str
+    secret_key: str = Field(min_length=32)
+
+    access_token_minutes: int = 15
+    refresh_token_days: int = 7
+    max_failed_logins: int = 5
+    lockout_minutes: int = 15
+    cookie_secure: bool = False
+    demo_user_password: str | None = Field(default=None, min_length=12)
 
     postgres_user: str
     postgres_password: str
     postgres_db: str
     postgres_host: str = "localhost"
     postgres_port: int = 5432
+
+    @field_validator("secret_key")
+    @classmethod
+    def reject_placeholder_secret(cls, value: str) -> str:
+        if value.lower().startswith("change-me"):
+            raise ValueError("SECRET_KEY is still the placeholder; generating a random value")
+        return value
 
     @property
     def database_url(self) -> URL:

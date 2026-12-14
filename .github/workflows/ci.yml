@@ -29,7 +29,7 @@ jobs:
       POSTGRES_USER: agentr
       POSTGRES_PASSWORD: ci-password
       POSTGRES_DB: agentr
-      SECRET_KEY: ci-only-secret
+      SECRET_KEY: ci-only-secret-for-tests-0123456789abcdef-not-used-anywhere
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

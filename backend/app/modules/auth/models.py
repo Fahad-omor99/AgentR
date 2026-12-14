@@ -11,6 +11,7 @@ from sqlalchemy import (
     String,
     Table,
     false,
+    func,
     text,
     true,
 )
@@ -53,8 +54,8 @@ class Role(Base):
     key: Mapped[str] = mapped_column(String(50), unique=True)
     name: Mapped[str] = mapped_column(String(100))
     is_company_wide: Mapped[bool] = mapped_column(default=False, server_default=false())
-    # Location type this role works at; None means any type
-    # (employees, company-wide roles).
+    """Location type this role works at; none means any type
+       (employees, company-wide roles)."""
     location_type: Mapped[LocationType | None] = mapped_column(enum_type(LocationType))
 
     permissions: Mapped[list[Permission]] = relationship(
@@ -92,9 +93,7 @@ class User(TimestampMixin, Base):
 
 class LocationAssignment(TimestampMixin, Base):
     """A user working at a location besides their home location.
-
-    Assignments are usually for a limited time.
-    """
+    Assignments are usually for a limited time."""
 
     __tablename__ = "location_assignments"
     __table_args__ = (
@@ -126,3 +125,18 @@ class LocationAssignment(TimestampMixin, Base):
 
     user: Mapped[User] = relationship(foreign_keys=[user_id])
     location: Mapped[Location] = relationship()
+
+
+class RefreshToken(Base):
+    """A login session. Only a hash of the token is stored."""
+
+    __tablename__ = "refresh_tokens"
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
