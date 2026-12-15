@@ -6,8 +6,12 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.database import get_db
+from app.core.errors import AppError, app_error_handler
+from app.modules.auth.router import router as auth_router
 
 app = FastAPI(title="AgentR API")
+app.add_exception_handler(AppError, app_error_handler)
+app.include_router(auth_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -28,7 +32,7 @@ def health() -> dict[str, str]:
 def ready(response: Response, db: Session = Depends(get_db)) -> dict[str, str]:
     """Readiness: the API can serve requests, which requires the database."""
     try:
-        db.execute(text("SELECT 1"))
+        db.execute(text("select 1"))
         database = "ok"
     except SQLAlchemyError:
         database = "unavailable"
